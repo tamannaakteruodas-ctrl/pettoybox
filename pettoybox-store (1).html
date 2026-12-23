@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover fun interactive dog toys, moving balls, squeaky toys and playful pet finds at PetToyBox.">
+  <meta name="theme-color" content="#f8f2ee">
+  <title>PetToyBox | Play More, Wag More</title>
+  <style>
+    :root {
+      --ink:#302522; --muted:#786b66; --rose:#b97983; --rose-dark:#925965;
+      --cream:#fbf8f5; --blush:#f2e4e1; --line:#eadfda; --white:#fff;
+      --shadow:0 12px 35px rgba(74,48,43,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topbar{background:#925965;color:#fff;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.2px}
+    header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav{max-width:1200px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-family:Georgia,serif;font-size:27px;font-weight:bold;letter-spacing:1px;color:#493239;white-space:nowrap}
+    .logo span{color:var(--rose-dark)}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:700}
+    .navlinks a:hover{color:var(--rose-dark)}
+    .nav-cta,.btn{display:inline-block;background:var(--rose-dark);color:#fff;border:0;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:#75434e}
+    .menu-btn{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+    .hero{max-width:1200px;margin:24px auto 0;padding:0 24px}
+    .hero-panel{min-height:420px;border-radius:4px;overflow:hidden;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,rgba(245,226,222,.98) 0%,rgba(245,226,222,.88) 40%,rgba(245,226,222,.05) 78%),url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .hero-copy{padding:55px 6%;max-width:570px}
+    .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose-dark);font-weight:bold}
+    h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,62px);line-height:1.05;margin:16px 0;color:#352725;font-weight:500}
+    .hero-copy p{font-size:15px;line-height:1.7;color:#665651;max-width:390px;margin:0 0 25px}
+    .trust{max-width:1140px;margin:0 auto;background:#fff;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 18px;position:relative;margin-top:-1px}
+    .trust-item{text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+    .trust-item strong{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+    .trust-icon{font-size:22px;display:block;margin-bottom:6px}
+    section{max-width:1200px;margin:58px auto;padding:0 24px}
+    .section-heading{text-align:center;margin-bottom:27px}
+    .section-heading h2{font-family:Georgia,serif;font-size:30px;font-weight:500;margin:0 0 8px}
+    .section-heading p{font-size:13px;color:var(--muted);margin:0}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .category{background:#f0e2de;text-align:center;padding:27px 12px;border-radius:50% 50% 8px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;transition:.2s}
+    .category:hover{transform:translateY(-4px);background:#ead3d0}
+    .category .emoji{font-size:37px;margin-bottom:10px}
+    .category strong{font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+    .feature{display:grid;grid-template-columns:.85fr 1.15fr;min-height:270px;background:#bd8790;color:#fff}
+    .feature-copy{padding:38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .feature-copy h2{font:36px/1.12 Georgia,serif;margin:12px 0}
+    .feature-copy p{font-size:13px;line-height:1.7;max-width:330px}
+    .feature-image{min-height:270px;background:url('https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1200&q=85') center/cover}
+    .products-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+    .search{width:min(320px,100%);padding:12px 14px;border:1px solid var(--line);background:#fff;font-size:13px;outline-color:var(--rose)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{padding:9px 13px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--rose-dark);color:#fff;border-color:var(--rose-dark)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+    .product-card{background:#fff;border:1px solid #eee6e2;transition:.2s;display:flex;flex-direction:column;min-width:0}
+    .product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .product-image{height:220px;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
+    .product-image img{width:100%;height:100%;object-fit:contain}
+    .product-info{padding:15px;display:flex;flex-direction:column;flex:1}
+    .product-tag{font-size:9px;color:var(--rose-dark);font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+    .product-info h3{font:17px/1.35 Georgia,serif;margin:0 0 9px;min-height:68px}
+    .product-info p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 15px}
+    .product-info .btn{width:100%;text-align:center;margin-top:auto;padding:12px 8px}
+    .disclosure{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin-top:22px}
+    .about{background:#f2e6e2;padding:35px;text-align:center}
+    .about p{max-width:720px;margin:12px auto 0;color:#6f605b;font-size:13px;line-height:1.8}
+    footer{background:#482e3a;color:#f8eeef;padding:40px 24px 20px;margin-top:60px}
+    .footer-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+    footer .logo{color:#fff}
+    footer p,footer a{font-size:12px;line-height:1.8;color:#e4d2d6}
+    footer h4{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+    .copyright{text-align:center;border-top:1px solid rgba(255,255,255,.16);padding-top:17px;margin-top:28px;font-size:10px;color:#d8c2c9}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+    @media(max-width:850px){
+      .navlinks{gap:14px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .trust{grid-template-columns:repeat(2,1fr);margin:0 16px}
+      .feature{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:600px){
+      .nav{padding:14px 18px}.logo{font-size:23px}.menu-btn{display:block}
+      .navlinks{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.nav-cta{display:none}
+      .hero{padding:0 14px;margin-top:14px}
+      .hero-panel{min-height:430px;background-position:58% center}
+      .hero-copy{padding:35px 25px;max-width:92%}
+      .hero-copy p{max-width:290px}
+      section{padding:0 15px;margin:43px auto}
+      .categories{grid-template-columns:repeat(2,1fr);gap:12px}
+      .category{min-height:130px}
+      .feature{grid-template-columns:1fr}
+      .feature-copy{padding:28px}.feature-image{min-height:190px}
+      .products-toolbar{align-items:stretch;flex-direction:column}
+      .search{width:100%}.product-grid{gap:10px}
+      .product-image{height:155px;padding:8px}
+      .product-info{padding:11px}
+      .product-info h3{font-size:15px;min-height:88px}
+      .product-info p{font-size:10px}
+      .product-info .btn{font-size:9px}
+      .footer-inner{grid-template-columns:1fr;gap:15px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">A little more play, a lot more tail wags 🐾</div>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#home">Pet<span>Toy</span>Box</a>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+      <div class="navlinks">
+        <a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#categories">CATEGORIES</a><a href="#about">ABOUT US</a><a href="#contact">CONTACT</a>
+      </div>
+      <a class="nav-cta" href="#shop">SHOP TOYS</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">HAPPY DOGS START HERE</div>
+          <h1>Playful Picks.<br>Happier Pups.</h1>
+          <p>Discover fun toys made for curious noses, playful paws and everyday tail wags.</p>
+          <a class="btn" href="#shop">EXPLORE DOG TOYS</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="trust-item"><span class="trust-icon">🐾</span><strong>PLAYTIME PICKS</strong>Fun finds for dogs</div>
+      <div class="trust-item"><span class="trust-icon">🎾</span><strong>INTERACTIVE FUN</strong>Keep play engaging</div>
+      <div class="trust-item"><span class="trust-icon">🛍️</span><strong>SHOP ON AMAZON</strong>Visit product listings</div>
+      <div class="trust-item"><span class="trust-icon">💛</span><strong>MADE FOR PET LOVERS</strong>Picked with care</div>
+    </div>
+
+    <section id="categories">
+      <div class="section-heading"><h2>Shop by Category</h2><p>Find a new favorite for your four-legged friend.</p></div>
+      <div class="categories">
+        <a class="category" href="#shop" onclick="setFilter('Interactive')"><span class="emoji">🤖</span><strong>Interactive Toys</strong></a>
+        <a class="category" href="#shop" onclick="setFilter('Moving')"><span class="emoji">🎾</span><strong>Moving Toys</strong></a>
+        <a class="category" href="#shop" onclick="setFilter('Chase')"><span class="emoji">🐿️</span><strong>Chase & Fetch</strong></a>
+        <a class="category" href="#shop" onclick="setFilter('All')"><span class="emoji">🧸</span><strong>All Toys</strong></a>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="feature-copy">
+        <div class="eyebrow" style="color:#fff">THE PLAYTIME EDIT</div>
+        <h2>Let the fun<br>roll on!</h2>
+        <p>Explore playful moving toys and interactive picks to add a little excitement to your dog's day.</p>
+        <a class="btn" href="#shop" style="background:#fff;color:#75434e">SHOP THE PICKS</a>
+      </div>
+      <div class="feature-image" role="img" aria-label="Happy dog playing outdoors"></div>
+    </section>
+
+    <section id="shop">
+      <div class="section-heading"><h2>Featured Dog Toys</h2><p>Playful finds selected for curious pups and happy homes.</p></div>
+      <div class="products-toolbar">
+        <div class="filters">
+          <button class="filter active" onclick="setFilter('All')">All Products</button>
+          <button class="filter" onclick="setFilter('Interactive')">Interactive</button>
+          <button class="filter" onclick="setFilter('Moving')">Moving Toys</button>
+          <button class="filter" onclick="setFilter('Chase')">Chase & Play</button>
+        </div>
+        <input class="search" id="searchInput" type="search" placeholder="Search dog toys..." oninput="renderProducts()">
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="disclosure">As an Amazon Associate I earn from qualifying purchases. Product prices and availability may change; please check Amazon for the latest details.</p>
+    </section>
+
+    <section id="about" class="about">
+      <div class="eyebrow">WELCOME TO PETTOYBOX</div>
+      <h2 style="font:30px Georgia,serif;margin:10px 0">A happy place for playful pets</h2>
+      <p>PetToyBox shares fun dog toy finds to help pet parents discover products their pups may love. We are an Amazon Associates affiliate website. When you shop through qualifying links on this site, we may earn a commission at no additional cost to you.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <div><a class="logo" href="#home">Pet<span>Toy</span>Box</a><p>Play more. Wag more. Discover playful finds for your best friend.</p></div>
+      <div><h4>Quick Links</h4><p><a href="#home">Home</a><br><a href="#shop">Shop Dog Toys</a><br><a href="#categories">Categories</a><br><a href="#about">About Us</a></p></div>
+      <div><h4>Affiliate Disclosure</h4><p>As an Amazon Associate I earn from qualifying purchases. This website is not operated by or affiliated with Amazon.</p></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> PetToyBox. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: "Fuufome Smart Dog Toy Automatic Moving Dog Ball Toy",
+        image: "https://m.media-amazon.com/images/I/71rOEK5irsL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B02EHaqOR",
+        category: "Moving",
+        tag: "Automatic Moving Ball",
+        description: "A moving ball toy designed to bring extra motion and play to your dog's day."
+      },
+      {
+        name: "2027 New Upgraded Interactive Squirrel Dog Toy",
+        image: "https://m.media-amazon.com/images/I/61bYoa9jsCL._AC_SL1312_.jpg",
+        link: "https://link.amazon/B0fdbAwjt",
+        category: "Chase",
+        tag: "Interactive Chase Toy",
+        description: "Self-moving tail ball that rolls and bounces, with playful sounds for indoor chasing."
+      },
+      {
+        name: "Pop Up Ball Magic Bouncing Toy – 6 LED Saucer",
+        image: "https://m.media-amazon.com/images/I/71otLSTpAML._AC_SL1500_.jpg",
+        link: "https://link.amazon/B03UfFBdG",
+        category: "Interactive",
+        tag: "LED Bouncing Toy",
+        description: "A dual-form pop-up bouncing toy with six LED lights for playful fun."
+      },
+      {
+        name: "Interactive Dog Ball, Self Moving Dog Toy with RGB Lights – Orange",
+        image: "https://m.media-amazon.com/images/I/71CR4ipcqOL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B0ehKNLvO",
+        category: "Moving",
+        tag: "RGB Light-Up Ball",
+        description: "An orange self-moving dog ball with colorful RGB lights for interactive play."
+      }
+    ];
+
+    let activeFilter = "All";
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll(".filter").forEach(button => {
+        button.classList.toggle("active", button.textContent.trim().toLowerCase() ===
+          (filter === "All" ? "all products" : filter === "Chase" ? "chase & play" : filter === "Moving" ? "moving toys" : "interactive"));
+      });
+      renderProducts();
+    }
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const visible = products.filter(product =>
+        (activeFilter === "All" || product.category === activeFilter) &&
+        (product.name.toLowerCase().includes(query) || product.description.toLowerCase().includes(query))
+      );
+      const grid = document.getElementById("productGrid");
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty">No products found. Try another search.</div>';
+        return;
+      }
+      grid.innerHTML = visible.map(product => `
+        <article class="product-card">
+          <a class="product-image" href="${product.link}" target="_blank" rel="sponsored nofollow noopener" aria-label="View ${product.name} on Amazon">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;text-align:center;color:#8b7770;font-size:12px;line-height:1.6&quot;>🐾<br>Product image unavailable<br><small>Replace with an uploaded image URL</small></div>';">
+          </a>
+          <div class="product-info">
+            <div class="product-tag">${product.tag}</div>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <a class="btn" href="${product.link}" target="_blank" rel="sponsored nofollow noopener">View on Amazon</a>
+          </div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
