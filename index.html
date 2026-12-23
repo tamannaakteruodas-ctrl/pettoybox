@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover fun interactive dog toys, moving balls, squeaky toys and playful pet finds at PetToyBox.">
+  <meta name="description" content="Shop playful dog toys at PetToyBox, including interactive moving balls, squeaky chew toys, bouncing toys and fun pet essentials for happy pups.">
   <meta name="theme-color" content="#f8f2ee">
-  <title>PetToyBox | Play More, Wag More</title>
+  <title>PetToyBox | Interactive Dog Toys, Chew Toys & Playtime Finds</title>
   <style>
     :root {
       --ink:#302522; --muted:#786b66; --rose:#b97983; --rose-dark:#925965;
@@ -164,6 +164,8 @@
           <button class="filter" onclick="setFilter('Interactive')">Interactive</button>
           <button class="filter" onclick="setFilter('Moving')">Moving Toys</button>
           <button class="filter" onclick="setFilter('Chase')">Chase & Play</button>
+          <button class="filter" onclick="setFilter('Chew')">Chew Toys</button>
+          <button class="filter" onclick="setFilter('Essentials')">Pet Essentials</button>
         </div>
         <input class="search" id="searchInput" type="search" placeholder="Search dog toys..." oninput="renderProducts()">
       </div>
@@ -220,6 +222,78 @@
         category: "Moving",
         tag: "RGB Light-Up Ball",
         description: "An orange self-moving dog ball with colorful RGB lights for interactive play."
+      },
+      {
+        name: "Smart Interactive Dog Ball Toy with Bird Sound – Automatic Moving RGB Ball",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71MD8jtD9NL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B05JrZdVJ",
+        category: "Interactive",
+        tag: "Bird Sound & RGB Ball",
+        description: "An automatic interactive ball featuring bird sounds and colorful RGB lighting."
+      },
+      {
+        name: "Cheerble Smart Interactive Dog Toy, Wicked Ball AIR – Blue",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/7102yH7FuuL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B02Hfq8i8",
+        category: "Interactive",
+        tag: "Cheerble Interactive Toy",
+        description: "A blue interactive dog toy from Cheerble, made with E-TPU material."
+      },
+      {
+        name: "2027 New Indestructible Dog Toys for Aggressive Chewers – Squeak Toys",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81DNJI3oDrL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B0bHpk6rm",
+        category: "Chew",
+        tag: "Squeaky Chew Toy",
+        description: "A squeaky dog toy listed for dogs who enjoy chewing and interactive play."
+      },
+      {
+        name: "Pet Honesty Dog Glucosamine Hip & Joint Supplement – 90 Chews",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81UBRX4uMbL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B05wvuCfE",
+        category: "Essentials",
+        tag: "Pet Supplement",
+        description: "A dog hip and joint supplement product from Pet Honesty. Review the product label and consult your veterinarian about suitability."
+      },
+      {
+        name: "Interactive Dog Ball – Auto-Rotating & Bouncing Toy for Small & Medium Dogs",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71XTJ9ICj+L._AC_SL1254_.jpg",
+        link: "https://link.amazon/B08MKmCJc",
+        category: "Moving",
+        tag: "Rotating & Bouncing Ball",
+        description: "An auto-rotating and bouncing ball toy listed for small and medium dogs."
+      },
+      {
+        name: "Smart AI Dog Bark Collar – Automatic Anti-Barking Collar",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91uX6+TbndL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B04zkUmT6",
+        category: "Essentials",
+        tag: "Dog Training Accessory",
+        description: "An automatic bark-detection collar with multiple training modes and sensitivity settings. Read the manufacturer guidance carefully before use."
+      },
+      {
+        name: "2027 New Dog Pop Up Ball Toy – Blue Bounce Ball for Dogs & Cats",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81HtA8Yn-fL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B08tc7lHp",
+        category: "Chase",
+        tag: "Pop-Up Bounce Ball",
+        description: "A blue pop-up bouncing ball toy listed for dogs and cats."
+      },
+      {
+        name: "Interactive Dog Toys – Automatic Moving Dog Ball to Keep Them Busy",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71xwRRhd2xL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B0eX2YC3t",
+        category: "Moving",
+        tag: "Automatic Moving Toy",
+        description: "An automatic moving dog ball designed for playful indoor activity."
+      },
+      {
+        name: "Tough Dog Toys for Aggressive Chewers – Ultra Hard Squeaky Chew Toy",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ONlEuP8CL._AC_SL1500_.jpg",
+        link: "https://link.amazon/B07DFBfYs",
+        category: "Chew",
+        tag: "Tough Squeaky Chew Toy",
+        description: "A tough squeaky chew toy option for dogs who enjoy chewing and play."
       }
     ];
 
@@ -228,7 +302,7 @@
       activeFilter = filter;
       document.querySelectorAll(".filter").forEach(button => {
         button.classList.toggle("active", button.textContent.trim().toLowerCase() ===
-          (filter === "All" ? "all products" : filter === "Chase" ? "chase & play" : filter === "Moving" ? "moving toys" : "interactive"));
+          (filter === "All" ? "all products" : filter === "Chase" ? "chase & play" : filter === "Moving" ? "moving toys" : filter === "Chew" ? "chew toys" : filter === "Essentials" ? "pet essentials" : "interactive"));
       });
       renderProducts();
     }
@@ -236,7 +310,7 @@
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const visible = products.filter(product =>
         (activeFilter === "All" || product.category === activeFilter) &&
-        (product.name.toLowerCase().includes(query) || product.description.toLowerCase().includes(query))
+        (product.name.toLowerCase().includes(query) || product.description.toLowerCase().includes(query) || product.tag.toLowerCase().includes(query))
       );
       const grid = document.getElementById("productGrid");
       if (!visible.length) {
